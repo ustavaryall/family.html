@@ -272,8 +272,8 @@
               <div class="text-xs sm:text-sm text-[#526157] font-medium">Fresh Farm Items</div>
             </div>
             <div>
-              <div class="text-xl sm:text-2xl font-extrabold text-[#1E4D2B]">$3 / Rs.300</div>
-              <div class="text-xs sm:text-sm text-[#526157] font-medium">Per kg Starting</div>
+              <div class="text-xl sm:text-2xl font-extrabold text-[#1E4D2B]">From Rs. 4</div>
+              <div class="text-xs sm:text-sm text-[#526157] font-medium">Real Farm Rates</div>
             </div>
           </div>
         </div>
@@ -1445,8 +1445,8 @@
               </select>
               <input id="newProdUnit" type="text" value="kg" required placeholder="Unit (kg, liter, tray)" class="px-3.5 py-2.5 rounded-xl border border-[#DDD6C7] text-sm font-medium" />
               <input id="newProdStock" type="number" min="0" value="20" required placeholder="Available Qty" class="px-3.5 py-2.5 rounded-xl border border-[#DDD6C7] text-sm font-medium" />
-              <input id="newProdUsd" type="number" step="0.25" min="0" value="3" required placeholder="Price ($ USD)" class="px-3.5 py-2.5 rounded-xl border border-[#DDD6C7] text-sm font-medium" />
-              <input id="newProdNpr" type="number" step="10" min="0" value="300" required placeholder="Price (Rs. NPR)" class="px-3.5 py-2.5 rounded-xl border border-[#DDD6C7] text-sm font-medium" />
+              <input id="newProdUsd" type="number" step="0.01" min="0" value="1" required placeholder="Price ($ USD)" class="px-3.5 py-2.5 rounded-xl border border-[#DDD6C7] text-sm font-medium" />
+              <input id="newProdNpr" type="number" step="1" min="0" value="100" required placeholder="Price (Rs. NPR)" class="px-3.5 py-2.5 rounded-xl border border-[#DDD6C7] text-sm font-medium" />
               <input id="newProdDesc" type="text" placeholder="Short description..." class="px-3.5 py-2.5 rounded-xl border border-[#DDD6C7] text-sm font-medium sm:col-span-2" />
               <div class="sm:col-span-2 lg:col-span-3 flex items-center gap-3">
                 <label class="text-xs font-bold text-[#526157] shrink-0">Optional Photo:</label>
@@ -1467,7 +1467,7 @@
               </div>
               <div class="flex flex-wrap items-center gap-2">
                 <button id="bulkResetPricesBtn" type="button" class="text-xs font-bold bg-[#F2EDE2] hover:bg-[#E7E2D6] text-[#1C261F] px-3.5 py-2 rounded-xl btn-smooth">
-                  Reset All to $3 / Rs. 300
+                  Restore Default Farm Prices
                 </button>
               </div>
             </div>
@@ -1646,42 +1646,42 @@
 
   <script>
     (function () {
-      // --- 1. Complete Aryal Agro Farm (AAF) Product Data (All priced at $3 / Rs. 300 per kg default) ---
+      // --- 1. Complete Aryal Agro Farm (AAF) Product Data (Actual Nepal Farm & Market Rates) ---
       const DEFAULT_PRODUCTS = [
         // FRUITS
-        { id: 'f-oranges', category: 'fruits', name: 'Oranges (Suntala)', unit: 'kg', priceUsd: 3, priceNpr: 300, stock: 40, badge: 'Sweet & Juicy', emoji: '🍊', photoUrl: null, desc: 'Sun-ripened hillside oranges picked fresh from our family orchard.' },
-        { id: 'f-lemons', category: 'fruits', name: 'Lemons (Kagati)', unit: 'kg', priceUsd: 3, priceNpr: 300, stock: 30, badge: 'Daily Fresh', emoji: '🍋', photoUrl: null, desc: 'Aromatic, tangy farm lemons rich in natural juice for everyday cooking and tea.' },
-        { id: 'f-bananas', category: 'fruits', name: 'Bananas (Kera)', unit: 'kg', priceUsd: 3, priceNpr: 300, stock: 35, badge: 'Naturally Ripened', emoji: '🍌', photoUrl: null, desc: 'Sweet, naturally ripened farm bananas grown without harsh chemicals.' },
-        { id: 'f-dragonfruits', category: 'fruits', name: 'Dragonfruits', unit: 'kg', priceUsd: 3, priceNpr: 300, stock: 25, badge: 'Farm Special', emoji: '🐉', photoUrl: null, desc: 'Vibrant, antioxidant-rich dragonfruits freshly harvested from AAF vines.' },
-        { id: 'f-chillies', category: 'fruits', name: 'Farm Chillies (Khursani)', unit: 'kg', priceUsd: 3, priceNpr: 300, stock: 20, badge: 'Freshly Picked', emoji: '🌶️', photoUrl: null, desc: 'Crisp, flavorful local chillies harvested straight from our sunny beds.' },
-        { id: 'f-avocados', category: 'fruits', name: 'Avocados', unit: 'kg', priceUsd: 3, priceNpr: 300, stock: 25, badge: 'Creamy & Rich', emoji: '🥑', photoUrl: null, desc: 'Buttery, nutrient-dense hillside avocados grown organically at AAF.' },
-        { id: 'f-guavas', category: 'fruits', name: 'Guavas (Amba)', unit: 'kg', priceUsd: 3, priceNpr: 300, stock: 30, badge: 'Orchard Fresh', emoji: '🍐', photoUrl: null, desc: 'Crisp and fragrant tree-ripened guavas packed with natural sweetness.' },
-        { id: 'f-kiwi', category: 'fruits', name: 'Kiwi', unit: 'kg', priceUsd: 3, priceNpr: 300, stock: 20, badge: 'Seasonal Pick', emoji: '🥝', photoUrl: null, desc: 'Tangy-sweet fresh kiwi fruit carefully tended in our cool hill climate.' },
-        { id: 'f-amilo', category: 'fruits', name: 'Amilo (Local Citrus)', unit: 'kg', priceUsd: 3, priceNpr: 300, stock: 25, badge: 'Traditional Favorite', emoji: '🍋', photoUrl: null, desc: 'Authentic Nepali Amilo citrus—perfect for traditional pickles and refreshing sadheko.' },
+        { id: 'f-oranges', category: 'fruits', name: 'Oranges (Suntala)', unit: 'kg', priceUsd: 0.80, priceNpr: 120, stock: 40, badge: 'Sweet & Juicy', emoji: '🍊', photoUrl: null, desc: 'Sun-ripened hillside oranges picked fresh from our family orchard.' },
+        { id: 'f-lemons', category: 'fruits', name: 'Lemons (Kagati)', unit: 'kg', priceUsd: 1.20, priceNpr: 180, stock: 30, badge: 'Daily Fresh', emoji: '🍋', photoUrl: null, desc: 'Aromatic, tangy farm lemons rich in natural juice for everyday cooking and tea.' },
+        { id: 'f-bananas', category: 'fruits', name: 'Bananas (Kera)', unit: 'dozen', priceUsd: 0.80, priceNpr: 120, stock: 35, badge: 'Naturally Ripened', emoji: '🍌', photoUrl: null, desc: 'Sweet, naturally ripened farm bananas grown without harsh chemicals.' },
+        { id: 'f-dragonfruits', category: 'fruits', name: 'Dragonfruits', unit: 'kg', priceUsd: 3.00, priceNpr: 450, stock: 25, badge: 'Farm Special', emoji: '🐉', photoUrl: null, desc: 'Vibrant, antioxidant-rich dragonfruits freshly harvested from AAF vines.' },
+        { id: 'f-chillies', category: 'fruits', name: 'Farm Chillies (Khursani)', unit: 'kg', priceUsd: 0.65, priceNpr: 100, stock: 20, badge: 'Freshly Picked', emoji: '🌶️', photoUrl: null, desc: 'Crisp, flavorful local chillies harvested straight from our sunny beds.' },
+        { id: 'f-avocados', category: 'fruits', name: 'Avocados', unit: 'kg', priceUsd: 2.15, priceNpr: 320, stock: 25, badge: 'Creamy & Rich', emoji: '🥑', photoUrl: null, desc: 'Buttery, nutrient-dense hillside avocados grown organically at AAF.' },
+        { id: 'f-guavas', category: 'fruits', name: 'Guavas (Amba)', unit: 'kg', priceUsd: 1.10, priceNpr: 160, stock: 30, badge: 'Orchard Fresh', emoji: '🍐', photoUrl: null, desc: 'Crisp and fragrant tree-ripened guavas packed with natural sweetness.' },
+        { id: 'f-kiwi', category: 'fruits', name: 'Kiwi', unit: 'kg', priceUsd: 2.00, priceNpr: 300, stock: 20, badge: 'Seasonal Pick', emoji: '🥝', photoUrl: null, desc: 'Tangy-sweet fresh kiwi fruit carefully tended in our cool hill climate.' },
+        { id: 'f-amilo', category: 'fruits', name: 'Amilo (Local Citrus)', unit: 'kg', priceUsd: 0.65, priceNpr: 100, stock: 25, badge: 'Traditional Favorite', emoji: '🍋', photoUrl: null, desc: 'Authentic Nepali Amilo citrus—perfect for traditional pickles and refreshing sadheko.' },
 
         // ANIMALS (Dairy, Livestock & Honey)
-        { id: 'a-milk', category: 'animals', name: 'Fresh Cow Milk', unit: 'kg', priceUsd: 3, priceNpr: 300, stock: 50, badge: 'Morning Milked', emoji: '🥛', photoUrl: null, desc: 'Pure, unadulterated whole milk collected fresh every morning from our healthy cows.' },
-        { id: 'a-curd', category: 'animals', name: 'Creamy Curd (Dahi)', unit: 'kg', priceUsd: 3, priceNpr: 300, stock: 30, badge: 'Traditional Set', emoji: '🥣', photoUrl: null, desc: 'Thick, naturally fermented farm curd made daily from our own fresh cow milk.' },
-        { id: 'a-honey', category: 'animals', name: 'Pure Bee Honey', unit: 'kg', priceUsd: 3, priceNpr: 300, stock: 25, badge: '100% Raw', emoji: '🍯', photoUrl: null, desc: 'Golden, unfiltered raw honey harvested gently from Aryal Agro Farm beehives.' },
-        { id: 'a-cows', category: 'animals', name: 'Cows & Calves', unit: 'kg', priceUsd: 3, priceNpr: 300, stock: 10, badge: 'Healthy Livestock', emoji: '🐄', photoUrl: null, desc: 'Well-cared-for dairy cows and healthy calves raised on green farm fodder. Message us for a farm visit.' },
+        { id: 'a-milk', category: 'animals', name: 'Fresh Cow Milk', unit: 'liter', priceUsd: 0.75, priceNpr: 110, stock: 50, badge: 'Morning Milked', emoji: '🥛', photoUrl: null, desc: 'Pure, unadulterated whole milk collected fresh every morning from our healthy cows.' },
+        { id: 'a-curd', category: 'animals', name: 'Creamy Curd (Dahi)', unit: 'kg', priceUsd: 1.10, priceNpr: 160, stock: 30, badge: 'Traditional Set', emoji: '🥣', photoUrl: null, desc: 'Thick, naturally fermented farm curd made daily from our own fresh cow milk.' },
+        { id: 'a-honey', category: 'animals', name: 'Pure Bee Honey', unit: 'kg', priceUsd: 8.00, priceNpr: 1200, stock: 25, badge: '100% Raw', emoji: '🍯', photoUrl: null, desc: 'Golden, unfiltered raw honey harvested gently from Aryal Agro Farm beehives.' },
+        { id: 'a-cows', category: 'animals', name: 'Cows & Calves', unit: 'head', priceUsd: 0, priceNpr: 0, inquiryOnly: true, stock: 10, badge: 'Healthy Livestock', emoji: '🐄', photoUrl: null, desc: 'Well-cared-for dairy cows and healthy calves raised on green farm fodder. Message us for current rates and a farm visit.' },
 
         // VEGETABLES
-        { id: 'v-cauliflower', category: 'vegetables', name: 'Cauliflower (Kauli)', unit: 'kg', priceUsd: 3, priceNpr: 300, stock: 40, badge: 'Crisp Harvest', emoji: '🥦', photoUrl: null, desc: 'Tight, snow-white farm cauliflower harvested fresh each morning.' },
-        { id: 'v-broccoli', category: 'vegetables', name: 'Broccoli', unit: 'kg', priceUsd: 3, priceNpr: 300, stock: 30, badge: 'Garden Fresh', emoji: '🥦', photoUrl: null, desc: 'Deep-green, tender broccoli heads rich in nutrients and fresh flavor.' },
-        { id: 'v-cabbage', category: 'vegetables', name: 'Cabbage (Banda)', unit: 'kg', priceUsd: 3, priceNpr: 300, stock: 45, badge: 'Daily Harvest', emoji: '🥬', photoUrl: null, desc: 'Crunchy, sweet-leaved green cabbages grown in rich composted soil.' },
-        { id: 'v-cucumbers', category: 'vegetables', name: 'Cucumbers (Kankro)', unit: 'kg', priceUsd: 3, priceNpr: 300, stock: 35, badge: 'Cool & Crisp', emoji: '🥒', photoUrl: null, desc: 'Refreshing local cucumbers picked young and crunchy from our trellises.' },
-        { id: 'v-carrot', category: 'vegetables', name: 'Carrots (Gajar)', unit: 'kg', priceUsd: 3, priceNpr: 300, stock: 40, badge: 'Sweet Root', emoji: '🥕', photoUrl: null, desc: 'Bright orange, naturally sweet carrots pulled fresh from the earth.' },
-        { id: 'v-bottlegourd', category: 'vegetables', name: 'Bottle Gourds (Lauka)', unit: 'kg', priceUsd: 3, priceNpr: 300, stock: 30, badge: 'Tender & Fresh', emoji: '🍈', photoUrl: null, desc: 'Tender, light-green bottle gourds ideal for healthy home-cooked meals.' },
-        { id: 'v-tomatoes', category: 'vegetables', name: 'Tomatoes (Golbheda)', unit: 'kg', priceUsd: 3, priceNpr: 300, stock: 50, badge: 'Vine Ripened', emoji: '🍅', photoUrl: null, desc: 'Juicy, red vine-ripened tomatoes bursting with true farm taste.' },
-        { id: 'v-potatoes', category: 'vegetables', name: 'Seasonal Potatoes (Baisakh & More)', unit: 'kg', priceUsd: 3, priceNpr: 300, stock: 80, badge: 'Baisakh Special', emoji: '🥔', photoUrl: null, desc: 'Earthy, flavorful seasonal potatoes starting from Baisakh harvest and continuing through the year.' },
-        { id: 'v-more', category: 'vegetables', name: 'More Seasonal Vegetables', unit: 'kg', priceUsd: 3, priceNpr: 300, stock: 30, badge: 'Ask Today’s Pick', emoji: '🧺', photoUrl: null, desc: 'We grow many seasonal greens and local veggies—message us for today’s fresh basket!' },
-        { id: 'v-paddy', category: 'vegetables', name: 'Farm Paddy / Local Rice (10 Ropani Harvest)', unit: 'kg', priceUsd: 3, priceNpr: 300, stock: 100, badge: '10 Ropani Harvest', emoji: '🌾', photoUrl: null, desc: 'Pure, naturally grown hillside paddy and rice cultivated across ~10 Ropani in Waling-8, Syangja.' },
+        { id: 'v-cauliflower', category: 'vegetables', name: 'Cauliflower (Kauli)', unit: 'kg', priceUsd: 0.45, priceNpr: 70, stock: 40, badge: 'Crisp Harvest', emoji: '🥦', photoUrl: null, desc: 'Tight, snow-white farm cauliflower harvested fresh each morning.' },
+        { id: 'v-broccoli', category: 'vegetables', name: 'Broccoli', unit: 'kg', priceUsd: 0.80, priceNpr: 120, stock: 30, badge: 'Garden Fresh', emoji: '🥦', photoUrl: null, desc: 'Deep-green, tender broccoli heads rich in nutrients and fresh flavor.' },
+        { id: 'v-cabbage', category: 'vegetables', name: 'Cabbage (Banda)', unit: 'kg', priceUsd: 0.25, priceNpr: 40, stock: 45, badge: 'Daily Harvest', emoji: '🥬', photoUrl: null, desc: 'Crunchy, sweet-leaved green cabbages grown in rich composted soil.' },
+        { id: 'v-cucumbers', category: 'vegetables', name: 'Cucumbers (Kankro)', unit: 'kg', priceUsd: 0.55, priceNpr: 80, stock: 35, badge: 'Cool & Crisp', emoji: '🥒', photoUrl: null, desc: 'Refreshing local cucumbers picked young and crunchy from our trellises.' },
+        { id: 'v-carrot', category: 'vegetables', name: 'Carrots (Gajar)', unit: 'kg', priceUsd: 0.55, priceNpr: 85, stock: 40, badge: 'Sweet Root', emoji: '🥕', photoUrl: null, desc: 'Bright orange, naturally sweet carrots pulled fresh from the earth.' },
+        { id: 'v-bottlegourd', category: 'vegetables', name: 'Bottle Gourds (Lauka)', unit: 'kg', priceUsd: 0.50, priceNpr: 75, stock: 30, badge: 'Tender & Fresh', emoji: '🍈', photoUrl: null, desc: 'Tender, light-green bottle gourds ideal for healthy home-cooked meals.' },
+        { id: 'v-tomatoes', category: 'vegetables', name: 'Tomatoes (Golbheda)', unit: 'kg', priceUsd: 0.40, priceNpr: 60, stock: 50, badge: 'Vine Ripened', emoji: '🍅', photoUrl: null, desc: 'Juicy, red vine-ripened tomatoes bursting with true farm taste.' },
+        { id: 'v-potatoes', category: 'vegetables', name: 'Seasonal Potatoes (Baisakh & More)', unit: 'kg', priceUsd: 0.35, priceNpr: 50, stock: 80, badge: 'Baisakh Special', emoji: '🥔', photoUrl: null, desc: 'Earthy, flavorful seasonal potatoes starting from Baisakh harvest and continuing through the year.' },
+        { id: 'v-more', category: 'vegetables', name: 'More Seasonal Vegetables', unit: 'kg', priceUsd: 0.55, priceNpr: 80, stock: 30, badge: 'Ask Today’s Pick', emoji: '🧺', photoUrl: null, desc: 'We grow many seasonal greens and local veggies—message us for today’s fresh basket!' },
+        { id: 'v-paddy', category: 'vegetables', name: 'Farm Paddy / Local Rice (10 Ropani Harvest)', unit: 'kg', priceUsd: 0.80, priceNpr: 120, stock: 100, badge: '10 Ropani Harvest', emoji: '🌾', photoUrl: null, desc: 'Pure, naturally grown hillside paddy and rice cultivated across ~10 Ropani in Waling-8, Syangja.' },
 
         // NURSERY (Baby Plants)
-        { id: 'n-tomato', category: 'nursery', name: 'Tomato Baby Plants', unit: 'kg', priceUsd: 3, priceNpr: 300, stock: 40, badge: 'Ready to Plant', emoji: '🌱', photoUrl: null, desc: 'Strong, disease-free young tomato seedlings ready for your kitchen garden or field.' },
-        { id: 'n-dhaniya', category: 'nursery', name: 'Dhaniya (Coriander) Baby Plants', unit: 'kg', priceUsd: 3, priceNpr: 300, stock: 40, badge: 'Aromatic', emoji: '🌿', photoUrl: null, desc: 'Healthy young coriander (dhaniya) saplings that establish quickly in pots or soil.' },
-        { id: 'n-spinach', category: 'nursery', name: 'Spinach (Palungo) Baby Plants', unit: 'kg', priceUsd: 3, priceNpr: 300, stock: 40, badge: 'Fast Growing', emoji: '🥬', photoUrl: null, desc: 'Lush green baby spinach plants raised in rich nursery compost.' },
-        { id: 'n-regular', category: 'nursery', name: 'Seasonal Nursery Mix', unit: 'kg', priceUsd: 3, priceNpr: 300, stock: 35, badge: 'Home Garden Pack', emoji: '🪴', photoUrl: null, desc: 'Regular seasonal vegetable & herb baby plants—tell us what you want to grow!' }
+        { id: 'n-tomato', category: 'nursery', name: 'Tomato Baby Plants', unit: 'plant', priceUsd: 0.03, priceNpr: 4, stock: 200, badge: 'Ready to Plant', emoji: '🌱', photoUrl: null, desc: 'Strong, disease-free young tomato seedlings ready for your kitchen garden or field.' },
+        { id: 'n-dhaniya', category: 'nursery', name: 'Dhaniya (Coriander) Baby Plants', unit: 'bundle', priceUsd: 0.20, priceNpr: 30, stock: 40, badge: 'Aromatic', emoji: '🌿', photoUrl: null, desc: 'Healthy young coriander (dhaniya) saplings that establish quickly in pots or soil.' },
+        { id: 'n-spinach', category: 'nursery', name: 'Spinach (Palungo) Baby Plants', unit: 'bundle', priceUsd: 0.20, priceNpr: 30, stock: 40, badge: 'Fast Growing', emoji: '🥬', photoUrl: null, desc: 'Lush green baby spinach plants raised in rich nursery compost.' },
+        { id: 'n-regular', category: 'nursery', name: 'Seasonal Nursery Mix', unit: 'pack', priceUsd: 0.25, priceNpr: 40, stock: 35, badge: 'Home Garden Pack', emoji: '🪴', photoUrl: null, desc: 'Regular seasonal vegetable & herb baby plants (10-plant starter pack)—tell us what you want to grow!' }
       ];
 
       let PRODUCTS = DEFAULT_PRODUCTS.map((p) => ({ ...p }));
@@ -1836,7 +1836,7 @@
           state.largeText = true;
           document.documentElement.classList.add('large-text');
         }
-        const savedProducts = localStorage.getItem('aaf_products_v1');
+        const savedProducts = localStorage.getItem('aaf_products_v2');
         if (savedProducts) {
           const parsed = JSON.parse(savedProducts);
           if (Array.isArray(parsed) && parsed.length > 0) PRODUCTS = parsed;
@@ -1848,7 +1848,7 @@
       function persistProducts() {
         try {
           // Strip large base64 photos if storage quota is tight, or store directly
-          localStorage.setItem('aaf_products_v1', JSON.stringify(PRODUCTS));
+          localStorage.setItem('aaf_products_v2', JSON.stringify(PRODUCTS));
         } catch (e) {}
       }
 
@@ -1900,11 +1900,15 @@
         }, 2800);
       }
 
+      function isInquiryProduct(item) {
+        return Boolean(item && item.inquiryOnly && Number(item.priceUsd || 0) <= 0 && Number(item.priceNpr || 0) <= 0);
+      }
+
       function formatPrice(usd, npr) {
         const u = Number(usd || 0);
         const r = Number(npr || 0);
         const usdStr = '$' + (Number.isInteger(u) ? u : u.toFixed(2));
-        const nprStr = 'Rs. ' + Math.round(r);
+        const nprStr = 'Rs. ' + Math.round(r).toLocaleString('en-US');
         if (state.currencyMode === 'usd') return usdStr;
         if (state.currencyMode === 'npr') return nprStr;
         return `${usdStr} / ${nprStr}`;
@@ -1933,7 +1937,11 @@
 
         let lines = ['Namaste Aryal Agro Farm (AAF)! 🌱'];
         if (singleProduct) {
-          lines.push(`I would like to order: *${singleProduct.name}* — ${formatPrice(singleProduct.priceUsd, singleProduct.priceNpr)} per ${singleProduct.unit}.`);
+          if (isInquiryProduct(singleProduct)) {
+            lines.push(`I would like to inquire about: *${singleProduct.name}* — please share current availability and pricing.`);
+          } else {
+            lines.push(`I would like to order: *${singleProduct.name}* — ${formatPrice(singleProduct.priceUsd, singleProduct.priceNpr)} per ${singleProduct.unit}.`);
+          }
         } else {
           const entries = Object.entries(state.basket).filter(([, qty]) => qty > 0);
           if (entries.length > 0) {
@@ -2051,7 +2059,8 @@
           const qty = state.basket[item.id] || 0;
           const stock = Number(item.stock ?? 0);
           const outOfStock = stock <= 0;
-          const priceLabel = formatPrice(item.priceUsd, item.priceNpr);
+          const inquiryOnly = isInquiryProduct(item);
+          const priceLabel = inquiryOnly ? 'Visit / Call for Price' : formatPrice(item.priceUsd, item.priceNpr);
 
           return `
             <article class="bg-white rounded-3xl overflow-hidden border border-[#E7E2D6] smooth-card flex flex-col justify-between ${outOfStock ? 'opacity-75' : ''}">
@@ -2083,7 +2092,7 @@
                   <!-- Clear Dual Price Pill -->
                   <div class="mt-2 inline-flex items-baseline gap-1.5 bg-[#FAF8F3] border border-[#E7E2D6] rounded-xl px-3 py-1.5">
                     <span class="text-lg font-extrabold text-[#1E4D2B]">${priceLabel}</span>
-                    <span class="text-xs font-semibold text-[#526157]">/ ${item.unit}</span>
+                    ${inquiryOnly ? '' : `<span class="text-xs font-semibold text-[#526157]">/ ${item.unit}</span>`}
                   </div>
 
                   <p class="text-sm sm:text-base text-[#526157] mt-2.5 leading-relaxed">
@@ -2099,7 +2108,9 @@
                           Currently Out of Stock
                         </button>
                       `
-                      : qty === 0
+                      : inquiryOnly
+                        ? ''
+                        : qty === 0
                         ? `
                           <button
                             type="button"
@@ -2137,7 +2148,7 @@
                     class="quick-wa-btn w-full inline-flex items-center justify-center gap-2 bg-[#F2FBF5] hover:bg-[#DCFCE7] text-[#128C7E] border border-[#BBF7D0] font-bold py-2.5 px-4 rounded-xl text-sm btn-smooth"
                   >
                     <i data-lucide="message-circle" class="w-4 h-4"></i>
-                    <span>Quick Order on WhatsApp</span>
+                    <span>${inquiryOnly ? 'Inquire on WhatsApp' : 'Quick Order on WhatsApp'}</span>
                   </button>
                 </div>
               </div>
@@ -2309,11 +2320,11 @@
             <div class="lg:col-span-5 grid grid-cols-3 gap-2">
               <div>
                 <label class="block text-[11px] font-bold text-[#526157] mb-0.5">USD ($)</label>
-                <input type="number" step="0.25" min="0" value="${item.priceUsd}" data-edit-usd="${item.id}" class="admin-edit-input w-full px-2.5 py-1.5 rounded-lg border border-[#DDD6C7] bg-white text-sm font-bold" />
+                <input type="number" step="0.01" min="0" value="${item.priceUsd}" data-edit-usd="${item.id}" class="admin-edit-input w-full px-2.5 py-1.5 rounded-lg border border-[#DDD6C7] bg-white text-sm font-bold" />
               </div>
               <div>
                 <label class="block text-[11px] font-bold text-[#526157] mb-0.5">NPR (Rs.)</label>
-                <input type="number" step="10" min="0" value="${item.priceNpr}" data-edit-npr="${item.id}" class="admin-edit-input w-full px-2.5 py-1.5 rounded-lg border border-[#DDD6C7] bg-white text-sm font-bold" />
+                <input type="number" step="1" min="0" value="${item.priceNpr}" data-edit-npr="${item.id}" class="admin-edit-input w-full px-2.5 py-1.5 rounded-lg border border-[#DDD6C7] bg-white text-sm font-bold" />
               </div>
               <div>
                 <label class="block text-[11px] font-bold text-[#526157] mb-0.5">Stock Qty</label>
@@ -2835,8 +2846,14 @@
         const prod = PRODUCTS.find((p) => p.id === id);
         if (!prod) return;
         const val = Math.max(0, Number(input.value || 0));
-        if (usdId) prod.priceUsd = val;
-        if (nprId) prod.priceNpr = val;
+        if (usdId) {
+          prod.priceUsd = val;
+          if (val > 0) prod.inquiryOnly = false;
+        }
+        if (nprId) {
+          prod.priceNpr = val;
+          if (val > 0) prod.inquiryOnly = false;
+        }
         if (stockId) prod.stock = Math.floor(val);
         persistProducts();
         renderProducts();
@@ -2878,15 +2895,21 @@
       });
 
       document.getElementById('bulkResetPricesBtn').addEventListener('click', () => {
+        const defaultMap = new Map(DEFAULT_PRODUCTS.map((d) => [d.id, d]));
         PRODUCTS.forEach((p) => {
-          p.priceUsd = 3;
-          p.priceNpr = 300;
+          const def = defaultMap.get(p.id);
+          if (def) {
+            p.priceUsd = def.priceUsd;
+            p.priceNpr = def.priceNpr;
+            p.unit = def.unit;
+            p.inquiryOnly = Boolean(def.inquiryOnly);
+          }
         });
         persistProducts();
         renderProducts();
         renderBasketUI();
         renderAdminProducts();
-        showToast('All farm items reset to $3 / Rs. 300!');
+        showToast('Restored default Aryal Agro Farm prices!');
       });
 
       document.getElementById('adminAddProductForm').addEventListener('submit', (e) => {
@@ -2895,8 +2918,8 @@
         const category = document.getElementById('newProdCat').value;
         const unit = document.getElementById('newProdUnit').value.trim() || 'kg';
         const stock = Math.max(0, parseInt(document.getElementById('newProdStock').value || '20', 10));
-        const priceUsd = Math.max(0, Number(document.getElementById('newProdUsd').value || 3));
-        const priceNpr = Math.max(0, Number(document.getElementById('newProdNpr').value || 300));
+        const priceUsd = Math.max(0, Number(document.getElementById('newProdUsd').value || 1));
+        const priceNpr = Math.max(0, Number(document.getElementById('newProdNpr').value || 100));
         const desc = document.getElementById('newProdDesc').value.trim() || 'Freshly grown at Aryal Agro Farm (AAF).';
         const photoInput = document.getElementById('newProdPhoto');
         const file = photoInput.files && photoInput.files[0];
@@ -2922,8 +2945,8 @@
           renderAdminProducts();
           e.target.reset();
           document.getElementById('newProdUnit').value = 'kg';
-          document.getElementById('newProdUsd').value = '3';
-          document.getElementById('newProdNpr').value = '300';
+          document.getElementById('newProdUsd').value = '1';
+          document.getElementById('newProdNpr').value = '100';
           document.getElementById('newProdStock').value = '20';
           showToast(`Added "${name}" to Aryal Agro Farm!`);
         };
